@@ -1,8 +1,8 @@
 <?php
 
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\mahasiswaController;
 
 Route::get('/', function () {
     return view('home', [
@@ -25,7 +25,9 @@ Route::get('/contact', function () {
     ]);
 });
 
-Route::get('/berita', [BeritaController::class, 'tampilberita'])->name('berita.index');
-Route::get('/berita/{slug}', [BeritaController::class, 'tampilberitatunggal'])->name('berita.show');
+Route::get('/berita', [BeritaController::class, 'tampilberita']);
+Route::get('/berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 
-Route::get('/datamahasiswa', [mahasiswaController::class, 'index'])->name('datamhs');
+Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
+Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
+Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');

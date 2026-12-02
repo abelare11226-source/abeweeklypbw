@@ -3,7 +3,7 @@
 @section('content')
     <class class="container mt-5">
         <h3>Data Mahasiswa</h3>
-        <button type="button" class="btn btn-success">Tambah Data</button>
+        <a href="{{ route('tambahmahasiswa') }}" class="btn btn-success">Tambah Data</a>
         <table class="table">
   <thead>
     <tr>
