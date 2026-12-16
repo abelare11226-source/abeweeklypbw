@@ -31,3 +31,10 @@ Route::get('/berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
 Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
 Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
+
+// Update
+Route::get('/tampildata/{id}', [MahasiswaController::class, 'getmahasiswa'])->name('tampildata');
+Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])->name('editmahasiswa');
+
+// Delete
+Route::get('/deletedata/{id}', [MahasiswaController::class, 'deletedata'])->name('deletedata');

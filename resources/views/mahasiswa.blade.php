@@ -1,7 +1,7 @@
 @extends('layouts.backend')
 
 @section('content')
-    <class class="container mt-5">
+    <div class="container mt-5">
         <h3>Data Mahasiswa</h3>
         <a href="{{ route('tambahmahasiswa') }}" class="btn btn-success">Tambah Data</a>
         <table class="table">
@@ -31,8 +31,8 @@
       <td>{{ $data->foto }}</td>
 
     <td>
-    <button type="button" class="btn btn-primary">Edit</button>
-    <button type="button" class="btn btn-primary">Hapus</button>
+    <a href="/tampildata/{{ $data->id }}" type="button" class="btn btn-primary">Edit</a>
+    <a href="/deletedata/{{ $data->id }}" type="button" class="btn btn-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
     </td>
     </tr>
     

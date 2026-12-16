@@ -44,6 +44,7 @@
                         <input type="text" class="form-control" id="foto" name="foto" value="{{ old('foto') }}" placeholder="Nama file atau URL foto">
                     </div>
                     <button type="submit" class="btn btn-primary">Submit</button>
+                    <a href="/mahasiswa" class="btn btn-secondary">Cancel</a>
                 </form>
             </div>
         </div>
