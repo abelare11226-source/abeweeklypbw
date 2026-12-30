@@ -7,18 +7,27 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class MahasiswaController extends Controller
+
 {
-    public function index()
-    {
-        $datas = Mahasiswa::all();
-
-        return view('mahasiswa', compact('datas'));
-    }
-
     public function tambahmahasiswa()
-    {
-        return view('tambahmahasiswa');
-    }
+{
+    return view('tambahmahasiswa');
+}
+    public function index(Request $request)
+{
+    $search = $request->search;
+
+    $datas = Mahasiswa::when($search, function ($query, $search) {
+        $query->where(function ($q) use ($search) {
+            $q->where('nama', 'like', "%{$search}%")
+              ->orWhere('nim', 'like', "%{$search}%")
+              ->orWhere('prodi', 'like', "%{$search}%")
+              ->orWhere('email', 'like', "%{$search}%");
+        });
+    })->paginate(2)->withQueryString();
+
+    return view('mahasiswa', compact('datas', 'search'));
+}
 
     public function insertmahasiswa(Request $request)
     {
